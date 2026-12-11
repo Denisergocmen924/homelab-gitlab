@@ -1,0 +1,7 @@
+# Real settings and secret values
+.env
+
+# GitLab and Runner data folders (database, repos, logs, secret keys)
+data/
+
+
