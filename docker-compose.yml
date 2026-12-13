@@ -23,3 +23,17 @@ services:
       - ./data/config:/etc/gitlab
       - ./data/logs:/var/log/gitlab
       - ./data/data:/var/opt/gitlab
+
+  gittlab-runner:
+    image: gitlab/gitlab-runner:v19.6.2
+    container_name: gitlab-runner
+    restart: unless-stopped
+    depends_on:
+      - gitlab
+    volumes:
+      - ./data/runner:/etc/gitlab-runner
+      - /var/run/docker.sock:/var/run/docker.sock
+
+networks:
+  default:
+    name: gitlab-net
