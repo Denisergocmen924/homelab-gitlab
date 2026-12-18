@@ -27,7 +27,7 @@ services:
       - ./data/data:/var/opt/gitlab
 
   gitlab-runner:
-    image: gitlab/gitlab-runner:v19.6.2
+    image: gitlab/gitlab-runner:v19.7.0
     container_name: gitlab-runner
     restart: unless-stopped
     depends_on:
